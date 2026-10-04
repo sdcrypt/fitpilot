@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Secrets — never commit
+.env
+.env.*
+
+# Generated data — personal output, not for the repo
+tools/social/trending_signals.db
+tools/social/content_briefs.json
+tools/social/*.json
+
+# Personal photos
+*.jpg
+*.jpeg
+*.png
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Logs
+*.log
