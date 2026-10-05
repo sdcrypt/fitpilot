@@ -168,6 +168,18 @@ def scout_instagram(hashtags: list[str] | None = None, post_limit: int = 15) -> 
 
 # ── SQLite storage ─────────────────────────────────────────────────────────────
 
+def purge_old_signals(conn: sqlite3.Connection, keep_days: int = 2) -> None:
+    """Delete trend signals older than keep_days. Analytics data is never touched."""
+    from datetime import timedelta
+    cutoff = (datetime.utcnow() - timedelta(days=keep_days)).isoformat()
+    deleted = conn.execute(
+        "DELETE FROM signals WHERE scraped_at < ?", (cutoff,)
+    ).rowcount
+    conn.commit()
+    if deleted:
+        print(f"[cleanup] Purged {deleted} signals older than {keep_days} days")
+
+
 def init_db(db_path: str) -> sqlite3.Connection:
     conn = sqlite3.connect(db_path)
     conn.execute("""
@@ -223,6 +235,7 @@ def main() -> None:
     args = parser.parse_args()
 
     conn = init_db(args.db)
+    purge_old_signals(conn, keep_days=2)
     all_signals: list[dict] = []
 
     if args.youtube_key:
