@@ -13,6 +13,7 @@ venv/
 tools/social/trending_signals.db
 tools/social/content_briefs.json
 tools/social/*.json
+tools/social/viral_report.md
 
 # Personal photos
 *.jpg
